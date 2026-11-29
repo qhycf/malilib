@@ -1,0 +1,25 @@
+name: Build Horizon Mod
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          override: true
+      - name: Install cargo-horizon-mod
+        run: cargo install --locked --git https://github.com/horizon-rust/horizon cargo-horizon-mod
+      - name: Build
+        working-directory: ./mod
+        run: cargo horizon-mod build
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: malilib-hmod
+          path: mod/target/horizon-mod/*.hmod
